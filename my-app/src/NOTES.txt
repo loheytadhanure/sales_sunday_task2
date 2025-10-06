@@ -1,0 +1,9 @@
+1.right now your flow is directly opening Razorpay Checkout with a hardcoded test key and calculating amountInPaise.
+
+2.Instead of calculating paise on frontend → call backend /initiate API (it will return order_id, amount, etc.).
+
+3.Pass that order_id to Razorpay Checkout.
+
+4.After payment → call backend /verify API to confirm and update balance.
+
+5.500 error means your backend crashed while handling the request.
